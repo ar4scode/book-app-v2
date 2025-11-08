@@ -1,5 +1,3 @@
-import { useState } from "react";
-import books from "../constants/mockData.js";
 import { FaHeart } from "react-icons/fa";
 
 type bookList = {
@@ -14,23 +12,13 @@ type bookList = {
   year: number;
 };
 
-function BookList() {
-  const [bookList, setBookList] = useState<bookList[]>(books);
-  const [FavList, setFavList] = useState<bookList[]>([]);
+type BookListProps = {
+  bookList: bookList[];
+  favList: bookList[];
+  handleFavList: (book: bookList) => void;
+};
 
-  const handleFavList = (book: bookList) => {
-    // setBookList((prevBookList) =>
-    //   prevBookList.filter((book) => book.id !== id)
-    // );
-
-    const alreadyFav = FavList.some((fav) => fav.id === book.id);
-    if (!alreadyFav) {
-      setFavList([...FavList, book]);
-    } else {
-      setFavList(FavList.filter((fav) => fav.id !== book.id));
-    }
-  };
-
+function BookList({ bookList, favList, handleFavList }: BookListProps) {
   return (
     <div>
       <ul className="flex flex-col gap-3 mt-5">
@@ -56,7 +44,7 @@ function BookList() {
                 className="absolute right-3 top-3"
                 onClick={() => handleFavList(book)}
               >
-                {FavList.some((fav) => fav.id === book.id) ? (
+                {favList.some((fav) => fav.id === book.id) ? (
                   <FaHeart className="text-xl text-[rgb(240,4,4)]" />
                 ) : (
                   <FaHeart className="text-xl text-[rgb(255,255,255)]" />
