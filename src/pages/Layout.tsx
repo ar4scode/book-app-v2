@@ -1,6 +1,7 @@
 import BookList from "../components/BookList";
 import Header from "../components/Header";
 import LikedList from "../components/LikedList";
+import Search from "../components/Search.js";
 import books from "../constants/mockData.js";
 import { useState } from "react";
 
@@ -32,6 +33,7 @@ function Layout() {
   return (
     <>
       <Header />
+      <Search bookList={bookList} setBookList={setBookList} />
       <div className="grid grid-cols-3 gap-4">
         <div className="col-span-2">
           <BookList
