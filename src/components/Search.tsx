@@ -27,7 +27,7 @@ function Search({ setBookList }: BookTypesProp) {
       // ✅ reset full list when input is empty
       setBookList(books);
     } else {
-      const filteredBySearch = books.filter((book) =>
+      const filteredBySearch = books.filter((book: Book) =>
         book.title.toLowerCase().includes(search.toLowerCase())
       );
       setBookList(filteredBySearch);
